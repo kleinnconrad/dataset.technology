@@ -1363,6 +1363,18 @@ packages = ["npm:vue"]
 endoflife = "vue"
 hn_terms = ["vue", "vuejs"]
 
+# NestJS
+[[technology]]
+id = "nestjs"
+name = "NestJS"
+category = "web_framework"
+added = 2026-12-02
+wikidata = "Q107015664"
+stackoverflow_tags = ["nestjs"]
+github_repos = ["nestjs/nest"]
+packages = ["npm:@nestjs/core"]
+hn_terms = ["nestjs"]
+
 # --- Runtimes ---
 
 # Bun (software)
@@ -1516,6 +1528,18 @@ wikidata = "Q19841877"
 stackoverflow_tags = ["vs-code"]
 github_repos = ["microsoft/vscode"]
 hn_terms = ["vscode", "vs code", "visual studio code"]
+
+# Vite
+[[technology]]
+id = "vite"
+name = "Vite"
+category = "developer_tool"
+added = 2026-12-02
+wikidata = "Q111590996"
+stackoverflow_tags = ["vite"]
+github_repos = ["vitejs/vite"]
+packages = ["npm:vite"]
+hn_terms = ["vite"]
 
 # --- Software practices ---
 
@@ -1831,6 +1855,28 @@ wikidata = "Q118396004"
 stackoverflow_tags = ["vector-database"]
 hn_terms = ["vector database", "vector databases", "vector db"]
 
+# Apache Druid
+[[technology]]
+id = "apache_druid"
+name = "Apache Druid"
+category = "database"
+added = 2026-12-02
+wikidata = "Q3715530"
+stackoverflow_tags = ["apache-druid", "druid"]
+github_repos = ["apache/druid"]
+hn_terms = ["druid", "apache druid"]
+
+# Apache Pinot
+[[technology]]
+id = "apache_pinot"
+name = "Apache Pinot"
+category = "database"
+added = 2026-12-02
+wikidata = "Q89693875"
+stackoverflow_tags = ["apache-pinot", "pinot"]
+github_repos = ["apache/pinot"]
+hn_terms = ["pinot", "apache pinot"]
+
 # --- Data platforms ---
 
 # Apache Airflow
@@ -1978,6 +2024,17 @@ added = 2026-10-25
 wikidata = "Q22078063"
 stackoverflow_tags = ["snowflake-cloud-data-platform"]
 packages = ["pypi:snowflake-connector-python", "npm:snowflake-sdk"]
+
+# Trino (SQL query engine)
+[[technology]]
+id = "trino"
+name = "Trino"
+category = "data_platform"
+added = 2026-12-02
+wikidata = "Q110808774"
+stackoverflow_tags = ["trino"]
+github_repos = ["trinodb/trino"]
+hn_terms = ["trino", "trinodb"]
 
 # --- Data libraries ---
 
