@@ -273,37 +273,37 @@ The table lists the variables that carry content and the dataset (table) that st
 
 ## Dataset Overview
 <!-- DATASET_OVERVIEW_START -->
-**Last updated:** 2026-12-22 08:09 UTC
+**Last updated:** 2026-12-25 07:45 UTC
 
 | Dataset | Records | Items | Files | Observed | Content |
 |---|---|---|---|---|---|
 | `technologies` | 318 | 318 | 3 | 2026-10-25 to 2026-12-04 | A tracked technology of the registry, recorded when the entry appears or changes. |
 | `wikipedia_pageviews` | 910 | 910 | 3 | 2026-10-25 to 2026-12-22 | Daily views of the English Wikipedia article of a technology. |
 | `release_cycles` | 2,724 | 2,064 | 9 | 2026-10-25 to 2026-12-22 | One release cycle of a product at endoflife.date, recorded when it appears or changes. |
-| `stackoverflow_questions` | 1,285 | 1,285 | 11 | 2026-10-25 to 2026-12-22 | Weekly counts of new Stack Overflow questions with a tag of a technology, and the total of the tag. |
+| `stackoverflow_questions` | 1,318 | 1,318 | 12 | 2026-10-25 to 2026-12-25 | Weekly counts of new Stack Overflow questions with a tag of a technology, and the total of the tag. |
 | `github_repositories` | 1,377 | 1,377 | 9 | 2026-10-25 to 2026-12-22 | Popularity and activity of a GitHub repository of a technology at the time of observation. |
-| `package_downloads` | 1,706 | 1,706 | 18 | 2026-10-25 to 2026-12-22 | Daily downloads of a package of a technology from its registry (npm, PyPI or crates.io). |
+| `package_downloads` | 1,801 | 1,801 | 19 | 2026-10-25 to 2026-12-25 | Daily downloads of a package of a technology from its registry (npm, PyPI or crates.io). |
 | `docker_image_pulls` | 576 | 576 | 9 | 2026-10-25 to 2026-12-22 | Cumulative pulls and stars of a container image on Docker Hub at the time of observation. |
-| `cve_daily_counts` | 65 | 65 | 17 | 2026-10-25 to 2026-12-22 | Counts of the CVE records that the NVD published on one day, by status, severity, weakness and vendor, as observed after the day ended. |
-| `known_exploited_vulnerabilities` | 1,869 | 1,863 | 18 | 2026-10-25 to 2026-12-22 | A vulnerability in the CISA Known Exploited Vulnerabilities catalog, recorded when it is added or changes. |
+| `cve_daily_counts` | 68 | 68 | 18 | 2026-10-25 to 2026-12-25 | Counts of the CVE records that the NVD published on one day, by status, severity, weakness and vendor, as observed after the day ended. |
+| `known_exploited_vulnerabilities` | 1,886 | 1,869 | 19 | 2026-10-25 to 2026-12-25 | A vulnerability in the CISA Known Exploited Vulnerabilities catalog, recorded when it is added or changes. |
 | `rfcs` | 9,974 | 9,885 | 9 | 2026-10-25 to 2026-12-22 | An RFC in the index of the RFC Editor, recorded when it appears or its status or relations change. |
 | `ietf_draft_activity` | 33 | 33 | 3 | 2026-10-25 to 2026-12-22 | Weekly counts of Internet-Draft submissions in the IETF Datatracker, for all drafts or by group type or area. |
-| `world_bank_indicators` | 6,315 | 4,328 | 3 | 2026-10-25 to 2026-12-22 | Values of a World Bank development indicator for one country or aggregate. Revision 0 holds all years; later revisions hold only the years whose values were added or changed. |
-| `eurostat_indicators` | 252 | 252 | 1 | 2026-10-25 to 2026-10-25 | Annual values of a Eurostat indicator on the digital economy and society for one country or the EU, recorded when they appear or change. |
+| `world_bank_indicators` | 6,569 | 4,328 | 4 | 2026-10-25 to 2026-12-25 | Values of a World Bank development indicator for one country or aggregate. Revision 0 holds all years; later revisions hold only the years whose values were added or changed. |
+| `eurostat_indicators` | 308 | 252 | 2 | 2026-10-25 to 2026-12-25 | Annual values of a Eurostat indicator on the digital economy and society for one country or the EU, recorded when they appear or change. |
 | `ip_address_delegations` | 401 | 401 | 1 | 2026-10-25 to 2026-10-25 | Internet number resources (IPv4, IPv6, AS numbers) of a regional internet registry per country and status, from the combined statistics of the NRO. |
-| `bgp_routing_table` | 4 | 4 | 2 | 2026-10-27 to 2026-11-24 | Daily size of the global BGP routing table for IPv4 or IPv6, as seen from the route collector of bgp.potaroo.net. |
-| `ipv6_adoption` | 24 | 24 | 2 | 2026-10-27 to 2026-11-24 | Daily share of users that are IPv6-capable and that prefer IPv6, measured by APNIC Labs, for an economy or the world. |
-| `market_shares` | 42 | 42 | 2 | 2026-10-27 to 2026-11-24 | Monthly market shares of operating systems, browsers, search engines, device platforms or AI chatbots measured by StatCounter, for a region. |
+| `bgp_routing_table` | 6 | 6 | 3 | 2026-10-27 to 2026-12-25 | Daily size of the global BGP routing table for IPv4 or IPv6, as seen from the route collector of bgp.potaroo.net. |
+| `ipv6_adoption` | 36 | 36 | 3 | 2026-10-27 to 2026-12-25 | Daily share of users that are IPv6-capable and that prefer IPv6, measured by APNIC Labs, for an economy or the world. |
+| `market_shares` | 63 | 63 | 3 | 2026-10-27 to 2026-12-25 | Monthly market shares of operating systems, browsers, search engines, device platforms or AI chatbots measured by StatCounter, for a region. |
 | `supercomputer_lists` | 1 | 1 | 1 | 2026-11-24 to 2026-11-24 | Aggregates of one edition of the TOP500 list of supercomputers. |
-| `web_metrics` | 20 | 20 | 2 | 2026-10-27 to 2026-11-24 | Monthly metric of the web from the crawls of the HTTP Archive, for desktop or mobile pages. |
+| `web_metrics` | 30 | 30 | 3 | 2026-10-27 to 2026-12-25 | Monthly metric of the web from the crawls of the HTTP Archive, for desktop or mobile pages. |
 | `job_postings` | 390 | 390 | 6 | 2026-10-25 to 2026-12-15 | Daily index of job postings on Indeed for a country and an occupational category (1 February 2020 = 100). |
 | `ai_job_postings` | 27 | 27 | 3 | 2026-10-25 to 2026-12-22 | Daily share of job postings on Indeed that mention artificial intelligence, for a country. |
-| `llm_prices` | 8,196 | 5,325 | 18 | 2026-10-25 to 2026-12-22 | List prices and limits of one LLM offering (a model at a provider), recorded when it appears or changes. |
+| `llm_prices` | 8,719 | 5,523 | 19 | 2026-10-25 to 2026-12-25 | List prices and limits of one LLM offering (a model at a provider), recorded when it appears or changes. |
 | `ai_models` | 3,971 | 3,745 | 9 | 2026-10-25 to 2026-12-22 | An AI model in the Epoch AI database of AI models, recorded when it appears or changes. |
 | `ml_hardware` | 193 | 183 | 6 | 2026-10-25 to 2026-12-15 | A machine learning accelerator in the Epoch AI hardware database, recorded when it appears or changes. |
 | `ai_capability_scores` | 2,400 | 300 | 9 | 2026-10-25 to 2026-12-22 | The Epoch Capabilities Index (ECI) score of an AI model, recorded when it appears or changes. |
 | `arxiv_submissions` | 69 | 69 | 4 | 2026-10-25 to 2026-12-22 | Weekly counts of new arXiv submissions in a subject category, including cross-lists. |
-| `hackernews_stories` | 2,731 | 2,731 | 18 | 2026-10-25 to 2026-12-22 | A Hacker News story that reached the point threshold, observed at least two days after it was posted. |
+| `hackernews_stories` | 2,878 | 2,878 | 19 | 2026-10-25 to 2026-12-25 | A Hacker News story that reached the point threshold, observed at least two days after it was posted. |
 | `hackernews_mentions` | 4,888 | 4,888 | 12 | 2026-10-25 to 2026-12-22 | Weekly counts of Hacker News stories and comments that mention a term of a technology. |
 | `huggingface_repos` | 790 | 764 | 9 | 2026-10-25 to 2026-12-22 | Attributes of a model or dataset repository of an organization on the Hugging Face Hub, recorded when it enters the tracked top list or changes. |
 | `huggingface_repo_stats` | 4,486 | 4,486 | 9 | 2026-10-25 to 2026-12-22 | Download and like counts of a top model or dataset repository of an organization on the Hugging Face Hub. |
@@ -311,31 +311,31 @@ The table lists the variables that carry content and the dataset (table) that st
 
 **Runs**
 
-- **Latest run:** 2026-12-22 07:29 UTC (normal)
-  - `arxiv`: ok (arxiv_submissions 20)
-  - `bgp`: deferred; run deadline of 40 minutes reached before the collector started
-  - `docker_hub`: ok (docker_image_pulls 64)
-  - `epoch_ai`: ok (ai_capability_scores 287, ai_models 34)
-  - `eurostat`: deferred; run deadline of 40 minutes reached before the collector started
-  - `github_repositories`: ok (github_repositories 157)
-  - `hackernews`: ok (hackernews_mentions 528, hackernews_stories 194)
-  - `httparchive`: deferred; run deadline of 40 minutes reached before the collector started
-  - `huggingface`: ok (huggingface_hub_totals 1, huggingface_repo_stats 484, huggingface_repos 25)
-  - `ietf_drafts`: ok (ietf_draft_activity 11)
-  - `ipv6_adoption`: deferred; run deadline of 40 minutes reached before the collector started
-  - `job_postings`: ok (ai_job_postings 9)
-  - `llm_prices`: ok (llm_prices 1,389)
+- **Latest run:** 2026-12-25 07:37 UTC (normal)
+  - `arxiv`: not_due
+  - `bgp`: ok (bgp_routing_table 2)
+  - `docker_hub`: not_due
+  - `epoch_ai`: not_due
+  - `eurostat`: ok (eurostat_indicators 56)
+  - `github_repositories`: not_due
+  - `hackernews`: ok (hackernews_stories 147)
+  - `httparchive`: ok (web_metrics 10)
+  - `huggingface`: not_due
+  - `ietf_drafts`: not_due
+  - `ipv6_adoption`: ok (ipv6_adoption 12)
+  - `job_postings`: not_due
+  - `llm_prices`: ok (llm_prices 523)
   - `nro`: not_due
-  - `package_downloads`: partial (package_downloads 93)
-  - `release_cycles`: ok (release_cycles 116)
-  - `rfcs`: ok (rfcs 7)
-  - `stackoverflow`: partial (stackoverflow_questions 248)
-  - `statcounter`: deferred; run deadline of 40 minutes reached before the collector started
+  - `package_downloads`: partial (package_downloads 95)
+  - `release_cycles`: not_due
+  - `rfcs`: not_due
+  - `stackoverflow`: ok (stackoverflow_questions 33)
+  - `statcounter`: ok (market_shares 21)
   - `technologies`: ok
-  - `top500`: deferred; run deadline of 40 minutes reached before the collector started
-  - `vulnerabilities`: ok (cve_daily_counts 4, known_exploited_vulnerabilities 12)
-  - `wikipedia_pageviews`: ok (wikipedia_pageviews 308)
-  - `world_bank`: partial (world_bank_indicators 1,778)
+  - `top500`: ok
+  - `vulnerabilities`: ok (cve_daily_counts 3, known_exploited_vulnerabilities 17)
+  - `wikipedia_pageviews`: not_due
+  - `world_bank`: ok (world_bank_indicators 254)
 
 **Technology registry**
 
@@ -453,19 +453,19 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,285) | 1,285 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,285) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (1,285) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (1,285) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,285) | 722 |
-| `source_id` | Id of the source (API or file). | 100.0% (1,285) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,285) | 1,285 |
-| `license` | License or terms of the source. | 100.0% (1,285) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (1,285) | 2 |
-| `technology_id` | Id of the technology in the registry. | 100.0% (1,285) | 252 |
-| `tag` | Stack Overflow tag. | 100.0% (1,285) | 280 |
-| `weekly_questions` | Questions created per week (key: Monday of the ISO week, UTC) as counted at the time of observation, for the weeks since the previous run. Deleted questions are not counted. | 100.0% (1,285) | 13 |
-| `total_questions` | Number of questions with the tag at the time of observation. | 100.0% (1,285) | 608 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,318) | 1,318 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,318) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (1,318) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (1,318) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,318) | 755 |
+| `source_id` | Id of the source (API or file). | 100.0% (1,318) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,318) | 1,318 |
+| `license` | License or terms of the source. | 100.0% (1,318) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (1,318) | 2 |
+| `technology_id` | Id of the technology in the registry. | 100.0% (1,318) | 252 |
+| `tag` | Stack Overflow tag. | 100.0% (1,318) | 280 |
+| `weekly_questions` | Questions created per week (key: Monday of the ISO week, UTC) as counted at the time of observation, for the weeks since the previous run. Deleted questions are not counted. | 100.0% (1,318) | 13 |
+| `total_questions` | Number of questions with the tag at the time of observation. | 100.0% (1,318) | 614 |
 
 </details>
 
@@ -511,19 +511,19 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,706) | 1,706 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,706) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (1,706) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (1,706) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,706) | 1,290 |
-| `source_id` | Id of the source (API or file). | 100.0% (1,706) | 3 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,706) | 485 |
-| `license` | License or terms of the source. | 100.0% (1,706) | 3 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (1,706) | 2 |
-| `technology_id` | Id of the technology in the registry. | 100.0% (1,706) | 81 |
-| `ecosystem` | Package registry. | 100.0% (1,706) | 3 |
-| `package` | Package name. | 100.0% (1,706) | 110 |
-| `daily_downloads` | Downloads per day (UTC), for the days since the previous run and days that were not available before. PyPI downloads exclude mirrors. | 100.0% (1,706) | 424 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,801) | 1,801 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,801) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (1,801) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (1,801) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,801) | 1,363 |
+| `source_id` | Id of the source (API or file). | 100.0% (1,801) | 3 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,801) | 508 |
+| `license` | License or terms of the source. | 100.0% (1,801) | 3 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (1,801) | 2 |
+| `technology_id` | Id of the technology in the registry. | 100.0% (1,801) | 81 |
+| `ecosystem` | Package registry. | 100.0% (1,801) | 3 |
+| `package` | Package name. | 100.0% (1,801) | 110 |
+| `daily_downloads` | Downloads per day (UTC), for the days since the previous run and days that were not available before. PyPI downloads exclude mirrors. | 100.0% (1,801) | 427 |
 
 </details>
 
@@ -554,27 +554,27 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (65) | 65 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (65) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (65) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (65) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (65) | 17 |
-| `source_id` | Id of the source (API or file). | 100.0% (65) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (65) | 65 |
-| `license` | License or terms of the source. | 100.0% (65) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (65) | 1 |
-| `published_date` | Day (UTC) on which the NVD published the CVE records. | 100.0% (65) | 65 |
-| `cves` | Number of CVE records published that day, including rejected ones; rejected records count only in cves, rejected and by_status. | 100.0% (65) | 62 |
-| `rejected` | Records with the status Rejected. | 100.0% (65) | 19 |
-| `by_status` | Records per NVD analysis status at the time of observation, e.g. Received, Awaiting Analysis, Deferred, Analyzed. | 100.0% (65) | 7 |
-| `by_cvss_v3_severity` | Records per CVSS v3.x base severity (CRITICAL, HIGH, MEDIUM, LOW, NONE), from the NVD's own score where present, else from the score of another source. | 100.0% (65) | 5 |
-| `by_cvss_v4_severity` | Records per CVSS v4.0 base severity, chosen in the same way. | 100.0% (65) | 5 |
-| `unscored` | Records without a CVSS v3.x or v4.0 score at the time of observation. | 100.0% (65) | 48 |
-| `nvd_scored` | Records with a CVSS score from the NVD itself (source nvd@nist.gov). | 100.0% (65) | 8 |
-| `by_cwe` | Records per weakness (CWE id, e.g. CWE-79); a record with several weaknesses counts for each. | 100.0% (65) | 501 |
-| `by_vendor` | Records per vendor of the affected products, from the CPE configurations of the NVD, or from the free-text CNA data if there are none (including placeholders such as unknown); vendor names in lower case. | 100.0% (65) | 5,417 |
-| `with_exploit_reference` | Records with a reference tagged Exploit. | 100.0% (65) | 13 |
-| `kev_listed` | Records already in the CISA Known Exploited Vulnerabilities catalog at the time of observation. | 100.0% (65) | 5 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (68) | 68 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (68) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (68) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (68) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (68) | 18 |
+| `source_id` | Id of the source (API or file). | 100.0% (68) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (68) | 68 |
+| `license` | License or terms of the source. | 100.0% (68) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (68) | 1 |
+| `published_date` | Day (UTC) on which the NVD published the CVE records. | 100.0% (68) | 68 |
+| `cves` | Number of CVE records published that day, including rejected ones; rejected records count only in cves, rejected and by_status. | 100.0% (68) | 64 |
+| `rejected` | Records with the status Rejected. | 100.0% (68) | 20 |
+| `by_status` | Records per NVD analysis status at the time of observation, e.g. Received, Awaiting Analysis, Deferred, Analyzed. | 100.0% (68) | 7 |
+| `by_cvss_v3_severity` | Records per CVSS v3.x base severity (CRITICAL, HIGH, MEDIUM, LOW, NONE), from the NVD's own score where present, else from the score of another source. | 100.0% (68) | 5 |
+| `by_cvss_v4_severity` | Records per CVSS v4.0 base severity, chosen in the same way. | 100.0% (68) | 5 |
+| `unscored` | Records without a CVSS v3.x or v4.0 score at the time of observation. | 100.0% (68) | 49 |
+| `nvd_scored` | Records with a CVSS score from the NVD itself (source nvd@nist.gov). | 100.0% (68) | 8 |
+| `by_cwe` | Records per weakness (CWE id, e.g. CWE-79); a record with several weaknesses counts for each. | 100.0% (68) | 504 |
+| `by_vendor` | Records per vendor of the affected products, from the CPE configurations of the NVD, or from the free-text CNA data if there are none (including placeholders such as unknown); vendor names in lower case. | 100.0% (68) | 5,701 |
+| `with_exploit_reference` | Records with a reference tagged Exploit. | 100.0% (68) | 13 |
+| `kev_listed` | Records already in the CISA Known Exploited Vulnerabilities catalog at the time of observation. | 100.0% (68) | 5 |
 
 </details>
 
@@ -583,28 +583,28 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,869) | 1,863 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,869) | 2 |
-| `dataset` | Name of the dataset. | 100.0% (1,869) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (1,869) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,869) | 22 |
-| `source_id` | Id of the source (API or file). | 100.0% (1,869) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,869) | 1 |
-| `license` | License or terms of the source. | 100.0% (1,869) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (1,869) | 2 |
-| `cve_id` | CVE id. | 100.0% (1,869) | 1,863 |
-| `vendor_project` | Vendor or project as written by CISA. | 100.0% (1,869) | 310 |
-| `product` | Product as written by CISA. | 100.0% (1,869) | 746 |
-| `vulnerability_name` | Short name of the vulnerability given by CISA. | 100.0% (1,869) | 1,505 |
-| `date_added` | Day on which CISA added the vulnerability to the catalog. | 100.0% (1,869) | 518 |
-| `due_date` | Remediation deadline for US federal agencies. | 100.0% (1,869) | 550 |
-| `known_ransomware_use` | True if CISA knows of use in ransomware campaigns; false if this is unknown. | 100.0% (1,869) | 2 |
-| `cwe_ids` | Weaknesses (CWE ids) named by CISA. | 90.6% (1,694) | 208 |
-| `cve_published_at` | Publication time of the CVE record in the NVD (UTC). | 99.9% (1,868) | 1,599 |
-| `cvss_base_score` | CVSS base score at the first observation of the entry (v3.x, else v4.0), from the NVD's own score where present; later revisions repeat it. | 99.9% (1,867) | 55 |
-| `cvss_version` | CVSS version of the score. | 99.9% (1,867) | 3 |
-| `cvss_source` | nvd if the score is the NVD's own, other for scores of the CNA or other sources. | 99.9% (1,867) | 2 |
-| `is_listed` | False in the record written when the vulnerability disappeared from the catalog. | 100.0% (1,869) | 2 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,886) | 1,869 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,886) | 2 |
+| `dataset` | Name of the dataset. | 100.0% (1,886) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (1,886) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,886) | 24 |
+| `source_id` | Id of the source (API or file). | 100.0% (1,886) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,886) | 1 |
+| `license` | License or terms of the source. | 100.0% (1,886) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (1,886) | 2 |
+| `cve_id` | CVE id. | 100.0% (1,886) | 1,869 |
+| `vendor_project` | Vendor or project as written by CISA. | 100.0% (1,886) | 312 |
+| `product` | Product as written by CISA. | 100.0% (1,886) | 749 |
+| `vulnerability_name` | Short name of the vulnerability given by CISA. | 100.0% (1,886) | 1,519 |
+| `date_added` | Day on which CISA added the vulnerability to the catalog. | 100.0% (1,886) | 520 |
+| `due_date` | Remediation deadline for US federal agencies. | 100.0% (1,886) | 552 |
+| `known_ransomware_use` | True if CISA knows of use in ransomware campaigns; false if this is unknown. | 100.0% (1,886) | 2 |
+| `cwe_ids` | Weaknesses (CWE ids) named by CISA. | 90.6% (1,709) | 208 |
+| `cve_published_at` | Publication time of the CVE record in the NVD (UTC). | 99.9% (1,885) | 1,605 |
+| `cvss_base_score` | CVSS base score at the first observation of the entry (v3.x, else v4.0), from the NVD's own score where present; later revisions repeat it. | 99.9% (1,884) | 55 |
+| `cvss_version` | CVSS version of the score. | 99.9% (1,884) | 3 |
+| `cvss_source` | nvd if the score is the NVD's own, other for scores of the CNA or other sources. | 99.9% (1,884) | 2 |
+| `is_listed` | False in the record written when the vulnerability disappeared from the catalog. | 100.0% (1,886) | 2 |
 
 </details>
 
@@ -670,23 +670,23 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (6,315) | 4,328 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (6,315) | 3 |
-| `dataset` | Name of the dataset. | 100.0% (6,315) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (6,315) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (6,315) | 33 |
-| `source_id` | Id of the source (API or file). | 100.0% (6,315) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (6,315) | 4,328 |
-| `license` | License or terms of the source. | 100.0% (6,315) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (6,315) | 2 |
-| `indicator_id` | Indicator code, e.g. IT.NET.USER.ZS. | 100.0% (6,315) | 19 |
-| `indicator_name` | Name of the indicator. | 100.0% (6,315) | 19 |
-| `country_code` | ISO 3166-1 alpha-3 code of the country, or the World Bank code of the aggregate. | 100.0% (6,315) | 264 |
-| `country_name` | Name of the country or aggregate. | 100.0% (6,315) | 264 |
-| `is_aggregate` | True for regions, income groups and other aggregates. | 100.0% (6,315) | 2 |
-| `values` | Value per year; in revisions after the first only the added or changed years. | 100.0% (6,314) | 66 |
-| `removed_years` | Years whose value was removed since the previous revision. | 0.1% (6) | 10 |
-| `source_last_updated` | Last update of the indicator at the World Bank. | 100.0% (6,315) | 3 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (6,569) | 4,328 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (6,569) | 3 |
+| `dataset` | Name of the dataset. | 100.0% (6,569) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (6,569) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (6,569) | 35 |
+| `source_id` | Id of the source (API or file). | 100.0% (6,569) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (6,569) | 4,328 |
+| `license` | License or terms of the source. | 100.0% (6,569) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (6,569) | 2 |
+| `indicator_id` | Indicator code, e.g. IT.NET.USER.ZS. | 100.0% (6,569) | 19 |
+| `indicator_name` | Name of the indicator. | 100.0% (6,569) | 19 |
+| `country_code` | ISO 3166-1 alpha-3 code of the country, or the World Bank code of the aggregate. | 100.0% (6,569) | 264 |
+| `country_name` | Name of the country or aggregate. | 100.0% (6,569) | 264 |
+| `is_aggregate` | True for regions, income groups and other aggregates. | 100.0% (6,569) | 2 |
+| `values` | Value per year; in revisions after the first only the added or changed years. | 100.0% (6,567) | 66 |
+| `removed_years` | Years whose value was removed since the previous revision. | 0.1% (7) | 10 |
+| `source_last_updated` | Last update of the indicator at the World Bank. | 100.0% (6,569) | 3 |
 
 </details>
 
@@ -695,22 +695,22 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (252) | 252 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (252) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (252) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (252) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (252) | 6 |
-| `source_id` | Id of the source (API or file). | 100.0% (252) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (252) | 252 |
-| `license` | License or terms of the source. | 100.0% (252) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (252) | 1 |
-| `dataset_code` | Eurostat dataset, e.g. isoc_eb_ai. | 100.0% (252) | 6 |
-| `indicator` | Id of the series within the dataset, e.g. E_AI_TANY. | 100.0% (252) | 7 |
-| `indicator_label` | Label of the series. | 100.0% (252) | 8 |
-| `unit` | Unit, e.g. PC_ENT (percentage of enterprises). | 100.0% (252) | 5 |
-| `geo` | Country code used by Eurostat (EL for Greece) or EU27_2020. | 100.0% (252) | 28 |
-| `values` | Value per year. | 100.0% (252) | 24 |
-| `source_updated` | Last data update of the dataset at Eurostat. | 100.0% (252) | 5 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (308) | 252 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (308) | 2 |
+| `dataset` | Name of the dataset. | 100.0% (308) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (308) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (308) | 8 |
+| `source_id` | Id of the source (API or file). | 100.0% (308) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (308) | 252 |
+| `license` | License or terms of the source. | 100.0% (308) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (308) | 2 |
+| `dataset_code` | Eurostat dataset, e.g. isoc_eb_ai. | 100.0% (308) | 6 |
+| `indicator` | Id of the series within the dataset, e.g. E_AI_TANY. | 100.0% (308) | 7 |
+| `indicator_label` | Label of the series. | 100.0% (308) | 8 |
+| `unit` | Unit, e.g. PC_ENT (percentage of enterprises). | 100.0% (308) | 5 |
+| `geo` | Country code used by Eurostat (EL for Greece) or EU27_2020. | 100.0% (308) | 28 |
+| `values` | Value per year. | 100.0% (308) | 25 |
+| `source_updated` | Last data update of the dataset at Eurostat. | 100.0% (308) | 6 |
 
 </details>
 
@@ -746,18 +746,18 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (4) | 4 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (4) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (4) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (4) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (4) | 4 |
-| `source_id` | Id of the source (API or file). | 100.0% (4) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (4) | 2 |
-| `license` | License or terms of the source. | 100.0% (4) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (4) | 2 |
-| `ip_version` | IP version of the routing table. | 100.0% (4) | 2 |
-| `daily_prefixes` | Number of announced prefixes per day (last value of the UTC day), for the days since the previous run. | 100.0% (4) | 12,009 |
-| `daily_ases` | Number of origin autonomous systems per day (last value of the UTC day). | 100.0% (4) | 10,891 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (6) | 6 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (6) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (6) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (6) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (6) | 6 |
+| `source_id` | Id of the source (API or file). | 100.0% (6) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (6) | 2 |
+| `license` | License or terms of the source. | 100.0% (6) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (6) | 2 |
+| `ip_version` | IP version of the routing table. | 100.0% (6) | 2 |
+| `daily_prefixes` | Number of announced prefixes per day (last value of the UTC day), for the days since the previous run. | 100.0% (6) | 12,040 |
+| `daily_ases` | Number of origin autonomous systems per day (last value of the UTC day). | 100.0% (6) | 10,922 |
 
 </details>
 
@@ -766,19 +766,19 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (24) | 24 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (24) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (24) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (24) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (24) | 24 |
-| `source_id` | Id of the source (API or file). | 100.0% (24) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (24) | 12 |
-| `license` | License or terms of the source. | 100.0% (24) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (24) | 2 |
-| `economy` | ISO 3166-1 alpha-2 code of the economy, or XA for the world. | 100.0% (24) | 12 |
-| `daily_capable_pct` | Share of measured users that can use IPv6, in percent per day, for the days since the previous run. | 100.0% (24) | 4,728 |
-| `daily_preferred_pct` | Share of measured users that use IPv6 when both protocols are available, in percent per day. | 100.0% (24) | 4,728 |
-| `daily_samples` | Number of measurements (experiments) per day; for the world (XA) a weighted number, rounded. | 100.0% (24) | 4,728 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (36) | 36 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (36) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (36) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (36) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (36) | 36 |
+| `source_id` | Id of the source (API or file). | 100.0% (36) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (36) | 12 |
+| `license` | License or terms of the source. | 100.0% (36) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (36) | 2 |
+| `economy` | ISO 3166-1 alpha-2 code of the economy, or XA for the world. | 100.0% (36) | 12 |
+| `daily_capable_pct` | Share of measured users that can use IPv6, in percent per day, for the days since the previous run. | 100.0% (36) | 4,755 |
+| `daily_preferred_pct` | Share of measured users that use IPv6 when both protocols are available, in percent per day. | 100.0% (36) | 4,755 |
+| `daily_samples` | Number of measurements (experiments) per day; for the world (XA) a weighted number, rounded. | 100.0% (36) | 4,755 |
 
 </details>
 
@@ -787,18 +787,18 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (42) | 42 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (42) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (42) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (42) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (42) | 42 |
-| `source_id` | Id of the source (API or file). | 100.0% (42) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (42) | 42 |
-| `license` | License or terms of the source. | 100.0% (42) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (42) | 1 |
-| `statistic` | Measured statistic: os, desktop_os, mobile_os, browser, search_engine, platform or ai_chatbot. | 100.0% (42) | 7 |
-| `region` | ww for worldwide, or an ISO 3166-1 alpha-2 code. | 100.0% (42) | 3 |
-| `monthly_shares` | Share in percent per category (e.g. Windows, Android, Chrome, Google, ChatGPT) per month (key: first day of the month), for the months since the previous run; the categories are those that StatCounter lists for the period, the rest is Other. | 100.0% (42) | 213 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (63) | 63 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (63) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (63) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (63) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (63) | 63 |
+| `source_id` | Id of the source (API or file). | 100.0% (63) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (63) | 63 |
+| `license` | License or terms of the source. | 100.0% (63) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (63) | 1 |
+| `statistic` | Measured statistic: os, desktop_os, mobile_os, browser, search_engine, platform or ai_chatbot. | 100.0% (63) | 7 |
+| `region` | ww for worldwide, or an ISO 3166-1 alpha-2 code. | 100.0% (63) | 3 |
+| `monthly_shares` | Share in percent per category (e.g. Windows, Android, Chrome, Google, ChatGPT) per month (key: first day of the month), for the months since the previous run; the categories are those that StatCounter lists for the period, the rest is Other. | 100.0% (63) | 214 |
 
 </details>
 
@@ -838,19 +838,19 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (20) | 20 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (20) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (20) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (20) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (20) | 10 |
-| `source_id` | Id of the source (API or file). | 100.0% (20) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (20) | 5 |
-| `license` | License or terms of the source. | 100.0% (20) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (20) | 2 |
-| `metric` | Metric of the HTTP Archive reports, e.g. pctHttps (share of requests over HTTPS), h2 (share of requests over HTTP/2), bytesTotal_p50 (median page weight). | 100.0% (20) | 5 |
-| `client` | Crawled page variant. | 100.0% (20) | 2 |
-| `unit` | Unit of the values, e.g. percent or KB. | 100.0% (20) | 2 |
-| `monthly_values` | Value per crawl (key: crawl date), for the crawls since the previous run. | 100.0% (20) | 289 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (30) | 30 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (30) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (30) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (30) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (30) | 15 |
+| `source_id` | Id of the source (API or file). | 100.0% (30) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (30) | 5 |
+| `license` | License or terms of the source. | 100.0% (30) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (30) | 2 |
+| `metric` | Metric of the HTTP Archive reports, e.g. pctHttps (share of requests over HTTPS), h2 (share of requests over HTTP/2), bytesTotal_p50 (median page weight). | 100.0% (30) | 5 |
+| `client` | Crawled page variant. | 100.0% (30) | 2 |
+| `unit` | Unit of the values, e.g. percent or KB. | 100.0% (30) | 2 |
+| `monthly_values` | Value per crawl (key: crawl date), for the crawls since the previous run. | 100.0% (30) | 290 |
 
 </details>
 
@@ -899,33 +899,33 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (8,196) | 5,325 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (8,196) | 6 |
-| `dataset` | Name of the dataset. | 100.0% (8,196) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (8,196) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (8,196) | 20 |
-| `source_id` | Id of the source (API or file). | 100.0% (8,196) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (8,196) | 1 |
-| `license` | License or terms of the source. | 100.0% (8,196) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (8,196) | 1 |
-| `model_key` | Key of the offering in the LiteLLM price list, e.g. 'gpt-4o' or 'bedrock/anthropic.claude-3-5-sonnet-20240620-v1:0'. | 100.0% (8,196) | 5,325 |
-| `provider` | Provider or platform that sells the offering, e.g. openai, anthropic, azure, bedrock, vertex_ai. | 100.0% (8,196) | 126 |
-| `mode` | Kind of offering: chat, completion, responses or embedding. | 100.0% (8,196) | 4 |
-| `input_price_usd_per_mtok` | Price of one million input tokens in USD. | 95.7% (7,847) | 533 |
-| `output_price_usd_per_mtok` | Price of one million output tokens in USD. | 95.6% (7,834) | 649 |
-| `cached_input_price_usd_per_mtok` | Price of one million cached input tokens (cache read) in USD. | 46.1% (3,781) | 334 |
-| `batch_input_price_usd_per_mtok` | Price of one million input tokens in batch processing in USD. | 26.0% (2,128) | 232 |
-| `batch_output_price_usd_per_mtok` | Price of one million output tokens in batch processing in USD. | 25.7% (2,109) | 292 |
-| `max_input_tokens` | Maximum number of input tokens (context window). | 94.8% (7,766) | 149 |
-| `max_output_tokens` | Maximum number of output tokens per request. | 87.2% (7,148) | 92 |
-| `supports_function_calling` | Whether the offering supports function (tool) calling. | 77.8% (6,377) | 2 |
-| `supports_vision` | Whether the offering accepts image input. | 62.0% (5,079) | 2 |
-| `supports_reasoning` | Whether the offering supports a reasoning mode. | 52.7% (4,317) | 2 |
-| `supports_prompt_caching` | Whether the offering supports prompt caching. | 38.8% (3,180) | 2 |
-| `supports_web_search` | Whether the offering supports built-in web search. | 10.9% (894) | 2 |
-| `deprecation_date` | Announced deprecation date of the offering. | 27.0% (2,217) | 208 |
-| `pricing_page` | URL of the provider's pricing page that the price list cites. | 83.0% (6,806) | 667 |
-| `is_listed` | False in the record written when the offering disappeared from the price list. | 100.0% (8,196) | 2 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (8,719) | 5,523 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (8,719) | 6 |
+| `dataset` | Name of the dataset. | 100.0% (8,719) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (8,719) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (8,719) | 22 |
+| `source_id` | Id of the source (API or file). | 100.0% (8,719) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (8,719) | 1 |
+| `license` | License or terms of the source. | 100.0% (8,719) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (8,719) | 1 |
+| `model_key` | Key of the offering in the LiteLLM price list, e.g. 'gpt-4o' or 'bedrock/anthropic.claude-3-5-sonnet-20240620-v1:0'. | 100.0% (8,719) | 5,523 |
+| `provider` | Provider or platform that sells the offering, e.g. openai, anthropic, azure, bedrock, vertex_ai. | 100.0% (8,719) | 131 |
+| `mode` | Kind of offering: chat, completion, responses or embedding. | 100.0% (8,719) | 4 |
+| `input_price_usd_per_mtok` | Price of one million input tokens in USD. | 96.0% (8,370) | 546 |
+| `output_price_usd_per_mtok` | Price of one million output tokens in USD. | 95.8% (8,357) | 660 |
+| `cached_input_price_usd_per_mtok` | Price of one million cached input tokens (cache read) in USD. | 46.9% (4,089) | 347 |
+| `batch_input_price_usd_per_mtok` | Price of one million input tokens in batch processing in USD. | 27.4% (2,385) | 236 |
+| `batch_output_price_usd_per_mtok` | Price of one million output tokens in batch processing in USD. | 27.1% (2,366) | 306 |
+| `max_input_tokens` | Maximum number of input tokens (context window). | 95.0% (8,287) | 149 |
+| `max_output_tokens` | Maximum number of output tokens per request. | 87.1% (7,598) | 94 |
+| `supports_function_calling` | Whether the offering supports function (tool) calling. | 78.7% (6,860) | 2 |
+| `supports_vision` | Whether the offering accepts image input. | 63.4% (5,527) | 2 |
+| `supports_reasoning` | Whether the offering supports a reasoning mode. | 53.9% (4,697) | 2 |
+| `supports_prompt_caching` | Whether the offering supports prompt caching. | 38.5% (3,354) | 2 |
+| `supports_web_search` | Whether the offering supports built-in web search. | 10.4% (903) | 2 |
+| `deprecation_date` | Announced deprecation date of the offering. | 27.0% (2,353) | 211 |
+| `pricing_page` | URL of the provider's pricing page that the price list cites. | 84.1% (7,329) | 699 |
+| `is_listed` | False in the record written when the offering disappeared from the price list. | 100.0% (8,719) | 2 |
 
 </details>
 
@@ -1070,24 +1070,24 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (2,731) | 2,731 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (2,731) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (2,731) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (2,731) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (2,731) | 20 |
-| `source_id` | Id of the source (API or file). | 100.0% (2,731) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (2,731) | 2,731 |
-| `license` | License or terms of the source. | 100.0% (2,731) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (2,731) | 2 |
-| `story_id` | Id of the story at Hacker News. | 100.0% (2,731) | 2,731 |
-| `created_at` | Time the story was posted (UTC). | 100.0% (2,731) | 2,730 |
-| `title` | Title of the story. | 100.0% (2,731) | 2,720 |
-| `url` | Linked URL; null for text posts such as Ask HN. | 97.2% (2,655) | 2,644 |
-| `domain` | Host of the linked URL without a leading www. | 97.2% (2,655) | 1,672 |
-| `story_type` | Type of the post. | 100.0% (2,731) | 4 |
-| `points` | Points at the time of observation. | 100.0% (2,731) | 764 |
-| `comments` | Number of comments at the time of observation. | 100.0% (2,731) | 621 |
-| `technology_ids` | Technologies whose Hacker News terms occur in the title as whole words. | 22.4% (612) | 126 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (2,878) | 2,878 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (2,878) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (2,878) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (2,878) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (2,878) | 21 |
+| `source_id` | Id of the source (API or file). | 100.0% (2,878) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (2,878) | 2,878 |
+| `license` | License or terms of the source. | 100.0% (2,878) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became known. | 100.0% (2,878) | 2 |
+| `story_id` | Id of the story at Hacker News. | 100.0% (2,878) | 2,878 |
+| `created_at` | Time the story was posted (UTC). | 100.0% (2,878) | 2,877 |
+| `title` | Title of the story. | 100.0% (2,878) | 2,867 |
+| `url` | Linked URL; null for text posts such as Ask HN. | 96.8% (2,787) | 2,776 |
+| `domain` | Host of the linked URL without a leading www. | 96.8% (2,787) | 1,740 |
+| `story_type` | Type of the post. | 100.0% (2,878) | 4 |
+| `points` | Points at the time of observation. | 100.0% (2,878) | 791 |
+| `comments` | Number of comments at the time of observation. | 100.0% (2,878) | 635 |
+| `technology_ids` | Technologies whose Hacker News terms occur in the title as whole words. | 22.5% (648) | 127 |
 
 </details>
 

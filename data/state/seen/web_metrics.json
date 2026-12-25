@@ -1,15 +1,15 @@
 {
 "version": 1,
 "items": {
-"bytesJs_p50:desktop": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "f6662bb1ab94c4e6", "last_seen": "2026-11-24", "revision": 1},
-"bytesJs_p50:mobile": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "055fae4bbcc5fa18", "last_seen": "2026-11-24", "revision": 1},
-"bytesTotal_p50:desktop": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "18731f5850619250", "last_seen": "2026-11-24", "revision": 1},
-"bytesTotal_p50:mobile": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "8f1aa850261a54ff", "last_seen": "2026-11-24", "revision": 1},
-"h2:desktop": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "998a379b54766e49", "last_seen": "2026-11-24", "revision": 1},
-"h2:mobile": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "3b847e8199de8bca", "last_seen": "2026-11-24", "revision": 1},
-"h3:desktop": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "8e1fcd988b8398b7", "last_seen": "2026-11-24", "revision": 1},
-"h3:mobile": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "c22a48cd20ad36c0", "last_seen": "2026-11-24", "revision": 1},
-"pctHttps:desktop": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "6606fd68bbb08d7b", "last_seen": "2026-11-24", "revision": 1},
-"pctHttps:mobile": {"data": {"last_period": "2026-11-01"}, "first_seen": "2026-10-27", "hash": "91cb2bb21d3af35f", "last_seen": "2026-11-24", "revision": 1}
+"bytesJs_p50:desktop": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "ef3ab87cd3bea0d5", "last_seen": "2026-12-25", "revision": 2},
+"bytesJs_p50:mobile": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "38a2d9858a251c29", "last_seen": "2026-12-25", "revision": 2},
+"bytesTotal_p50:desktop": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "35651b250d182705", "last_seen": "2026-12-25", "revision": 2},
+"bytesTotal_p50:mobile": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "230075603a6fc0e2", "last_seen": "2026-12-25", "revision": 2},
+"h2:desktop": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "79d8693862de0ffc", "last_seen": "2026-12-25", "revision": 2},
+"h2:mobile": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "1c4518bdd2ef5b7e", "last_seen": "2026-12-25", "revision": 2},
+"h3:desktop": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "675a62d740baea90", "last_seen": "2026-12-25", "revision": 2},
+"h3:mobile": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "948780e9d750d089", "last_seen": "2026-12-25", "revision": 2},
+"pctHttps:desktop": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "3204715d17e93356", "last_seen": "2026-12-25", "revision": 2},
+"pctHttps:mobile": {"data": {"last_period": "2026-12-01"}, "first_seen": "2026-10-27", "hash": "3204715d17e93356", "last_seen": "2026-12-25", "revision": 2}
 }
 }
