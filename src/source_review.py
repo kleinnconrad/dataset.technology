@@ -65,6 +65,9 @@ CANDIDATES_PER_DOMAIN = 3
 MAX_SEARCH_CALLS = 8
 MIN_SEARCH_INTERVAL_S = 2.0
 SEARCH_TIMEOUT_S = 300.0
+SEARCH_MAX_RETRIES = 1
+# No further search request is started after this time, so that slow searches do not end the workflow
+SEARCH_TIME_BUDGET_S = 600.0
 # Collector health: failures in a row, and the multiple of the interval after which a complete run is overdue
 FAILURES_TO_REPORT = 2
 OVERDUE_FACTOR = 3
@@ -688,9 +691,11 @@ class SearchModel:
             client: An ``anthropic.Anthropic`` client or a compatible test double; created from the key if omitted.
             sleep: Function used to wait between requests; replaceable in tests.
         """
-        self._client = client if client is not None else anthropic.Anthropic(api_key=api_key, timeout=SEARCH_TIMEOUT_S)
+        self._client = client if client is not None else anthropic.Anthropic(
+            api_key=api_key, timeout=SEARCH_TIMEOUT_S, max_retries=SEARCH_MAX_RETRIES)
         self._model = model
         self._sleep = sleep
+        self._started: Optional[float] = None
         self.calls = 0
 
     def ask(self, prompt: str) -> str:
@@ -703,17 +708,22 @@ class SearchModel:
             str: The answer text; empty if the model returned none.
 
         Raises:
-            SearchError: If MAX_SEARCH_CALLS prompts were sent, the request failed or the answer is incomplete.
+            SearchError: If MAX_SEARCH_CALLS prompts were sent, SEARCH_TIME_BUDGET_S has passed, the request
+                failed or the answer is incomplete.
         """
         if self.calls >= MAX_SEARCH_CALLS:
             raise SearchError(f"MAX_SEARCH_CALLS ({MAX_SEARCH_CALLS}) reached")
         if self.calls:
             self._sleep(MIN_SEARCH_INTERVAL_S)
         self.calls += 1
+        if self._started is None:
+            self._started = time.monotonic()
         today = datetime.now(timezone.utc).date().isoformat()
         messages: list[dict[str, Any]] = [{"role": "user", "content": f"Today is {today}.\n\n{prompt}"}]
         options: dict[str, Any] = {}
         for _ in range(MAX_SEARCH_CONTINUATIONS + 1):
+            if time.monotonic() - self._started > SEARCH_TIME_BUDGET_S:
+                raise SearchError(f"the searches took longer than {SEARCH_TIME_BUDGET_S:.0f} s")
             try:
                 response = self._client.messages.create(
                     model=self._model, max_tokens=SEARCH_MAX_OUTPUT_TOKENS, output_config={"effort": SEARCH_EFFORT},
