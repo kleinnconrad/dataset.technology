@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       search:
-        description: 'Search for new technologies with Gemini and Google Search'
+        description: 'Search for new technologies with Claude and web search'
         type: boolean
         default: true
 
@@ -50,7 +50,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         STACKEXCHANGE_KEY: ${{ secrets.STACKEXCHANGE_KEY }}
-        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       run: |
         args=(--report "$RUNNER_TEMP/registry_review.md")
         if [ "$SEARCH" = "off" ]; then

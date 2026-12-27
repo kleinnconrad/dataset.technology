@@ -15,7 +15,7 @@ the pull request is merged. It has three parts:
 - **Collector health:** collectors that failed in two or more consecutive runs
   or whose last complete run is overdue are listed, from
   ``data/state/collectors.json``.
-- **Additions:** Gemini with Google Search proposes, per domain, technologies
+- **Additions:** Claude with web search proposes, per domain, technologies
   that are missing in the registry. A proposal is admitted only if its English
   Wikipedia article resolves to a Wikidata item that is not yet in the registry;
   its other identifiers are kept only if they exist and belong to no other
@@ -38,7 +38,7 @@ from pathlib import Path
 from typing import Any, Optional
 from urllib.parse import quote
 
-import httpx
+import anthropic
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field, ValidationError
 
@@ -51,16 +51,20 @@ from web import BlockedError, FetchError, NotFoundError, RateLimitError, WebClie
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
-# Google recommends MEDIUM or higher for requests with tools; MINIMAL, the default of gemini-3.5-flash-lite, can end
-# the searches early. Gemini 3 and later models ignore custom temperatures, and Gemini 2.5 models reject a thinking
-# level. At most eight requests per month; the thinking tokens cost a few cents.
-SEARCH_THINKING_LEVEL = "MEDIUM"
+DEFAULT_CLAUDE_MODEL = "claude-sonnet-5-6"
+# A search needs several steps; the lowest effort ends it early
+SEARCH_EFFORT = "medium"
+SEARCH_MAX_OUTPUT_TOKENS = 16_000
+# Web searches per request; every search is billed in addition to the tokens
+MAX_WEB_SEARCHES = 8
+# The API pauses a long search; the request is then continued at most this often
+MAX_SEARCH_CONTINUATIONS = 3
+SEARCH_TOOL: dict[str, Any] = {"type": "web_search_20260318", "name": "web_search", "max_uses": MAX_WEB_SEARCHES}
 MAX_ADDITIONS = 5
 CANDIDATES_PER_DOMAIN = 3
 MAX_SEARCH_CALLS = 8
 MIN_SEARCH_INTERVAL_S = 2.0
-SEARCH_TIMEOUT_MS = 120_000
+SEARCH_TIMEOUT_S = 300.0
 # Collector health: failures in a row, and the multiple of the interval after which a complete run is overdue
 FAILURES_TO_REPORT = 2
 OVERDUE_FACTOR = 3
@@ -505,7 +509,7 @@ def search_prompt(domain: str, categories: Sequence[str], technologies: Sequence
         "(Wikipedia pageviews, Stack Overflow questions, GitHub activity, package downloads, Hacker News mentions).\n"
         f"Domain: {domain}. Categories: {', '.join(categories)}.\n"
         f"Technologies already in the registry for this domain: {names}.\n"
-        f"Use Google Search and propose up to {CANDIDATES_PER_DOMAIN} technologies of this domain that are missing "
+        f"Use web search and propose up to {CANDIDATES_PER_DOMAIN} technologies of this domain that are missing "
         "and that are widely used or rising now. Do not propose technologies that are already listed under another "
         "name. Answer only with a JSON array of objects with the keys name, category (one of the categories above), "
         "wikipedia_title (exact title of the English Wikipedia article about the technology itself), "
@@ -646,11 +650,32 @@ def propose_additions(model: "SearchModel", checker: IdentifierChecker, technolo
     result.search_calls = model.calls
 
 
+def answer_text(content: Sequence[Any]) -> str:
+    """Joins the text that follows the last web search of a response.
+
+    Citations split an answer into several text blocks, and the model can write
+    text between two searches, which is not part of the answer.
+
+    Args:
+        content: The content blocks of the response.
+
+    Returns:
+        str: The answer; empty if no text follows the last search.
+    """
+    parts: list[str] = []
+    for block in content:
+        if block.type == "text":
+            parts.append(block.text)
+        elif block.type != "thinking":
+            parts.clear()
+    return "".join(parts)
+
+
 class SearchModel:
-    """Gemini with Google Search grounding, for short JSON answers.
+    """Claude with the web search tool, for short JSON answers.
 
     Attributes:
-        calls (int): Requests sent in this review.
+        calls (int): Prompts sent in this review.
     """
 
     def __init__(self, api_key: str, model: str, client: Optional[Any] = None,
@@ -658,22 +683,18 @@ class SearchModel:
         """Initializes the model.
 
         Args:
-            api_key: Gemini API key.
-            model: Gemini model id.
-            client: A ``genai.Client`` or a compatible test double; created from the key if omitted.
+            api_key: Key of the Claude API.
+            model: Claude model id.
+            client: An ``anthropic.Anthropic`` client or a compatible test double; created from the key if omitted.
             sleep: Function used to wait between requests; replaceable in tests.
         """
-        if client is None:
-            from google import genai
-            from google.genai import types
-            client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=SEARCH_TIMEOUT_MS))
-        self._client = client
+        self._client = client if client is not None else anthropic.Anthropic(api_key=api_key, timeout=SEARCH_TIMEOUT_S)
         self._model = model
         self._sleep = sleep
         self.calls = 0
 
     def ask(self, prompt: str) -> str:
-        """Sends a prompt with Google Search enabled.
+        """Sends a prompt with the web search tool enabled.
 
         Args:
             prompt: The prompt.
@@ -682,25 +703,36 @@ class SearchModel:
             str: The answer text; empty if the model returned none.
 
         Raises:
-            SearchError: If MAX_SEARCH_CALLS requests were sent or the request failed.
+            SearchError: If MAX_SEARCH_CALLS prompts were sent, the request failed or the answer is incomplete.
         """
-        from google.genai import errors, types
         if self.calls >= MAX_SEARCH_CALLS:
             raise SearchError(f"MAX_SEARCH_CALLS ({MAX_SEARCH_CALLS}) reached")
         if self.calls:
             self._sleep(MIN_SEARCH_INTERVAL_S)
         self.calls += 1
-        config = types.GenerateContentConfig(
-            tools=[types.Tool(google_search=types.GoogleSearch())],
-            thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel(SEARCH_THINKING_LEVEL)),
-            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
-        try:
-            response = self._client.models.generate_content(model=self._model, contents=prompt, config=config)
-        except errors.APIError as e:
-            raise SearchError(f"Gemini request failed: {e}") from e
-        except httpx.TransportError as e:
-            raise SearchError(f"network error: {e!r}") from e
-        return getattr(response, "text", None) or ""
+        today = datetime.now(timezone.utc).date().isoformat()
+        messages: list[dict[str, Any]] = [{"role": "user", "content": f"Today is {today}.\n\n{prompt}"}]
+        options: dict[str, Any] = {}
+        for _ in range(MAX_SEARCH_CONTINUATIONS + 1):
+            try:
+                response = self._client.messages.create(
+                    model=self._model, max_tokens=SEARCH_MAX_OUTPUT_TOKENS, output_config={"effort": SEARCH_EFFORT},
+                    tools=[SEARCH_TOOL], messages=messages, **options)
+            except anthropic.APIError as e:
+                raise SearchError(f"Claude request failed: {e}") from e
+            usage = response.usage
+            logger.info("Search %d: input %s tokens, cache write %s, cache read %s, output %s, web searches %s.",
+                        self.calls, usage.input_tokens, usage.cache_creation_input_tokens,
+                        usage.cache_read_input_tokens, usage.output_tokens,
+                        usage.server_tool_use.web_search_requests if usage.server_tool_use else 0)
+            if response.stop_reason != "pause_turn":
+                break
+            messages.append({"role": "assistant", "content": response.content})
+            if response.container is not None:
+                options["container"] = response.container.id
+        if response.stop_reason != "end_turn":
+            raise SearchError(f"the search ended with the stop reason {response.stop_reason}")
+        return answer_text(response.content)
 
 
 def run_review(web: WebClient, settings: Settings, registry_path: Path, state_dir: Path,
@@ -788,10 +820,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(name)s - %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     settings = Settings.from_env()
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
     model = None
     if not args.no_search and api_key:
-        model = SearchModel(api_key, os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_GEMINI_MODEL)
+        model = SearchModel(api_key, os.getenv("CLAUDE_MODEL", "").strip() or DEFAULT_CLAUDE_MODEL)
     today = datetime.now(timezone.utc).date()
     intervals = {collector.name: collector.min_days_between_runs for collector in build_collectors()}
     with WebClient(host_intervals={**HOST_INTERVALS, **REVIEW_HOST_INTERVALS}) as web:
@@ -801,7 +833,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             logger.error("The registry is invalid: %s", e)
             return 1
     if not args.no_search and not api_key:
-        result.notes.append("GEMINI_API_KEY is not set; the search for new technologies was skipped.")
+        result.notes.append("ANTHROPIC_API_KEY is not set; the search for new technologies was skipped.")
     if result.changed:
         candidate = args.registry.with_suffix(".review.tmp")
         candidate.write_text(result.text, encoding="utf-8", newline="\n")

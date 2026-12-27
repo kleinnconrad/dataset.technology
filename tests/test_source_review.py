@@ -4,13 +4,14 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Optional
 
-from google.genai import types
+import pytest
 
+import source_review
 from conftest import REGISTRY_FIXTURE
 from registry import load_registry
 from settings import Settings
 from source_review import (ENDOFLIFE_URL, GITHUB_REPO_URL, WIKIDATA_API_URL, IdentifierChecker, ReviewResult,
-                           SearchModel, build_report, check_collector_health, check_identifiers, insert_entry, main,
+                           SearchError, SearchModel, build_report, check_collector_health, check_identifiers, insert_entry, main,
                            parse_candidates, propose_additions, replace_in_entry)
 from state import CollectorStates
 
@@ -192,15 +193,52 @@ def test_main_without_search_writes_the_report_and_keeps_an_unchanged_registry(t
     assert registry.read_text(encoding="utf-8") == REGISTRY_FIXTURE.read_text(encoding="utf-8")
 
 
-def test_search_model_sets_a_thinking_level_and_no_temperature() -> None:
-    configs: list[Any] = []
+def search_response(text: str, stop_reason: str = "end_turn", container: str | None = None) -> SimpleNamespace:
+    """Builds a fake Message with a remark, a web search and the answer in two text blocks."""
+    half = len(text) // 2
+    return SimpleNamespace(
+        content=[SimpleNamespace(type="text", text="Searching [1]."), SimpleNamespace(type="server_tool_use"),
+                 SimpleNamespace(type="web_search_tool_result", content=[]),
+                 SimpleNamespace(type="text", text=text[:half]), SimpleNamespace(type="text", text=text[half:])],
+        stop_reason=stop_reason, container=SimpleNamespace(id=container) if container else None,
+        usage=SimpleNamespace(input_tokens=1, cache_creation_input_tokens=0, cache_read_input_tokens=0,
+                              output_tokens=1, server_tool_use=SimpleNamespace(web_search_requests=1)))
 
-    def generate(**kwargs: Any) -> SimpleNamespace:
-        configs.append(kwargs["config"])
-        return SimpleNamespace(text="[]")
 
-    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate))
-    assert SearchModel("key", "model", client=client, sleep=lambda seconds: None).ask("prompt") == "[]"
+def search_model(*answers: SimpleNamespace) -> tuple[SearchModel, list[dict[str, Any]]]:
+    """Returns a search model with a fake client, and the list of its requests."""
+    requests: list[dict[str, Any]] = []
+    remaining = iter(answers)
 
-    assert configs[0].thinking_config.thinking_level == types.ThinkingLevel.MEDIUM
-    assert configs[0].temperature is None
+    def create(**request: Any) -> SimpleNamespace:
+        requests.append({**request, "messages": list(request["messages"])})
+        return next(remaining)
+
+    client = SimpleNamespace(messages=SimpleNamespace(create=create))
+    return SearchModel("key", "model", client=client, sleep=lambda seconds: None), requests
+
+
+def test_search_model_stops_at_the_budget() -> None:
+    model, _ = search_model(*[search_response("[]")] * 10)
+
+    for _ in range(source_review.MAX_SEARCH_CALLS):
+        assert model.ask("prompt") == "[]"
+    with pytest.raises(SearchError):
+        model.ask("prompt")
+
+
+def test_search_model_continues_a_paused_search_in_the_same_container() -> None:
+    model, requests = search_model(search_response("", stop_reason="pause_turn", container="container_1"),
+                                   search_response('[{"a": 1}]'))
+
+    assert model.ask("prompt") == '[{"a": 1}]'
+    assert [message["role"] for message in requests[1]["messages"]] == ["user", "assistant"]
+    assert "container" not in requests[0] and requests[1]["container"] == "container_1"
+    assert requests[0]["tools"][0]["max_uses"] == source_review.MAX_WEB_SEARCHES
+    assert requests[0]["output_config"] == {"effort": "medium"}
+
+
+def test_search_model_rejects_an_incomplete_answer() -> None:
+    model, _ = search_model(search_response("[", stop_reason="max_tokens"))
+    with pytest.raises(SearchError):
+        model.ask("prompt")
