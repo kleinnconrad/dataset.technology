@@ -651,6 +651,28 @@ github_repos = ["sdv-dev/SDV"]
 packages = ["pypi:sdv"]
 hn_terms = ["synthetic data", "synthetic data generation"]
 
+# OpenClaw
+[[technology]]
+id = "openclaw"
+name = "OpenClaw"
+category = "ai_application"
+added = 2027-01-01
+wikidata = "Q137916205"
+github_repos = ["openclaw/openclaw"]
+packages = ["npm:openclaw"]
+hn_terms = ["openclaw", "clawdbot", "moltbot"]
+
+# OpenAI Codex
+[[technology]]
+id = "openai_codex"
+name = "OpenAI Codex"
+category = "ai_application"
+added = 2027-01-01
+wikidata = "Q138940795"
+github_repos = ["openai/codex"]
+packages = ["npm:@openai/codex"]
+hn_terms = ["openai codex", "codex cli"]
+
 # =============================================================================
 # Software development
 # =============================================================================
@@ -1877,6 +1899,17 @@ stackoverflow_tags = ["apache-pinot", "pinot"]
 github_repos = ["apache/pinot"]
 hn_terms = ["pinot", "apache pinot"]
 
+# Amazon DynamoDB
+[[technology]]
+id = "amazon_dynamodb"
+name = "Amazon DynamoDB"
+category = "database"
+added = 2027-01-01
+wikidata = "Q15731832"
+stackoverflow_tags = ["amazon-dynamodb"]
+packages = ["npm:@aws-sdk/client-dynamodb", "docker:amazon/dynamodb-local"]
+hn_terms = ["dynamodb"]
+
 # --- Data platforms ---
 
 # Apache Airflow
@@ -2035,6 +2068,17 @@ wikidata = "Q110808774"
 stackoverflow_tags = ["trino"]
 github_repos = ["trinodb/trino"]
 hn_terms = ["trino", "trinodb"]
+
+# BigQuery
+[[technology]]
+id = "bigquery"
+name = "BigQuery"
+category = "data_platform"
+added = 2027-01-01
+wikidata = "Q4904867"
+stackoverflow_tags = ["google-bigquery"]
+packages = ["pypi:google-cloud-bigquery", "npm:@google-cloud/bigquery"]
+hn_terms = ["bigquery"]
 
 # --- Data libraries ---
 
@@ -2310,6 +2354,18 @@ added = 2026-10-25
 wikidata = "Q568183"
 stackoverflow_tags = ["ovh"]
 hn_terms = ["ovhcloud", "ovh"]
+
+# Cloudflare
+[[technology]]
+id = "cloudflare"
+name = "Cloudflare"
+category = "cloud_platform"
+added = 2027-01-01
+wikidata = "Q4778915"
+stackoverflow_tags = ["cloudflare", "cloudflare-workers"]
+github_repos = ["cloudflare/workers-sdk"]
+packages = ["npm:wrangler"]
+hn_terms = ["cloudflare", "cloudflare workers"]
 
 # --- Container platforms ---
 
